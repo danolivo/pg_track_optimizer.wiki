@@ -1,14 +1,14 @@
-It is designed to check behaviour of these error criteria on complex queries.
+It is designed to check the behaviour of these error criteria on complex queries.
 
 Links:
 * The workflow's [script](https://github.com/danolivo/pg_track_optimizer/actions/workflows/jo-bench.yml).
 
-After the test passes a dump of the extension's output is saved as an artifact, available for a week.
+After the test passes, a dump of the extension's output is saved as an artifact, available for a week.
 
 # How to use
 At first, create a schema to copy the data. For example, you may use the following SQL statement:
 
-```
+```sql
 CREATE TABLE job_tracking_data (
   queryid         bigint,
   query           text,
@@ -24,6 +24,48 @@ CREATE TABLE job_tracking_data (
 ```
 
 And afterwards copy the data:
-```
+```sql
 \copy job_tracking_data FROM 'pg_track_optimizer_results.csv' CSV HEADER;
+```
+
+A query to analyse these data may look like the following:
+```sql
+/* TOP-10 of worst queries according to 'avg_error' criteria */
+SELECT queryid,avg_error,rms_error,twa_error,wca_error
+FROM job_tracking_data
+ORDER BY avg_error DESC LIMIT 10;
+
+/* Intersection of TOP-10 worst queries by four criteria */
+SELECT avg.* FROM (
+  SELECT queryid,avg_error,rms_error,twa_error,wca_error
+  FROM job_tracking_data
+  ORDER BY avg_error DESC LIMIT 10) AS avg
+JOIN (
+  SELECT queryid,avg_error,rms_error,twa_error,wca_error
+  FROM job_tracking_data
+  ORDER BY rms_error DESC LIMIT 10) AS rms
+USING (queryid)
+JOIN
+(
+  SELECT queryid,avg_error,rms_error,twa_error,wca_error
+  FROM job_tracking_data
+  ORDER BY twa_error DESC LIMIT 10) AS twa
+USING (queryid)
+JOIN
+(
+  SELECT queryid,avg_error,rms_error,twa_error,wca_error
+  FROM job_tracking_data
+  ORDER BY wca_error DESC LIMIT 10) AS wca
+USING (queryid)
+ORDER BY queryid
+;
+```
+
+And you should see something like the following:
+```
+       queryid        |     avg_error      |     rms_error     |     twa_error     |     wca_error      
+----------------------+--------------------+-------------------+-------------------+--------------------
+ -9016846908342554668 | 3.4533282552075293 | 4.833396520876712 | 2.056768995102834 | 2.5116267372393155
+  3365438137355796538 | 4.1451151817014535 | 5.262296603465234 | 2.380242256585716 | 2.4047477634475523
+  8417973092986304111 |  3.590109884060849 | 5.087571594527285 | 2.517998376394866 | 2.7178468983089616
 ```
