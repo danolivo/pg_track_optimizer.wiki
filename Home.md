@@ -1,6 +1,7 @@
 Welcome to the pg_track_optimizer wiki!
 
 ## JO-Bench Performance Test Results
+- [2025-12-24 15:33:49 UTC](JO-Bench-Results-2025-12-24-153349)
 - [2025-12-24 08:42:50 UTC](JO-Bench-Results-2025-12-24-084250)
 - [2025-12-24 08:18:21 UTC](JO-Bench-Results-2025-12-24-081821)
 - [2025-12-24 08:10:52 UTC](JO-Bench-Results-2025-12-24-081052)
