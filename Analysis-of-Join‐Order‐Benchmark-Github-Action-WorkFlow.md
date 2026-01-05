@@ -1,12 +1,14 @@
-It is designed to check the behaviour of these error criteria on complex queries.
+It is designed to check the behaviour of error criteria on complex queries.
+
+Executes on each push into the main branch.
 
 Links:
 * The workflow's [script](https://github.com/danolivo/pg_track_optimizer/actions/workflows/jo-bench.yml).
 
 After the test passes, a dump of the extension's output is saved as an artifact, available for a week.
 
-# How to use
-At first, create a schema to copy the data. For example, you may use the following SQL statement:
+# How to evaluate results
+At first, create a schema to copy the data. For example, you may use the following SQL statement (may float with changed interface - see report page for detailed explanation):
 
 ```sql
 CREATE TABLE job_tracking_data (
