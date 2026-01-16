@@ -2,6 +2,7 @@
 * [Extra Indexing](https://github.com/danolivo/pg_track_optimizer/wiki/extra_indexing)
 
 ## JO-Bench Performance Test Results
+- [2026-01-16 15:06:56 UTC](report-2026-01-16-150656)
 - [2026-01-16 14:48:01 UTC](report-2026-01-16-144801)
 - [2026-01-15 14:56:50 UTC](report-2026-01-15-145650)
 - [2026-01-15 13:12:50 UTC](report-2026-01-15-131250)
