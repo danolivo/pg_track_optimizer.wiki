@@ -1,5 +1,6 @@
 * [Evaluation on Join-Order-Benchmark](https://github.com/danolivo/pg_track_optimizer/wiki/job_workflow_analysis)
 * [Extra Indexing](https://github.com/danolivo/pg_track_optimizer/wiki/extra_indexing)
+* [Why does this project make sense?](https://github.com/danolivo/pg_track_optimizer/wiki/Reasoning)
 
 ## JO-Bench Performance Test Results
 - [2026-03-09 10:11:54 UTC](report-2026-03-09-101154)
