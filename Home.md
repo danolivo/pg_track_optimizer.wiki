@@ -3,6 +3,7 @@
 * [Why does this project make sense?](https://github.com/danolivo/pg_track_optimizer/wiki/Reasoning)
 
 ## JO-Bench Performance Test Results
+- [2026-12-24 15:56:31 UTC](report-2026-12-24-155631)
 - [2026-12-24 15:18:27 UTC](report-2026-12-24-151827)
 - [2026-12-24 12:44:16 UTC](report-2026-12-24-124416)
 - [2026-12-24 07:32:54 UTC](report-2026-12-24-073254)
